@@ -1,0 +1,6 @@
+{
+  "to_email": "192553002.simats@saveetha.com",
+  "subject": "Regarding course information",
+  "tone": "formal",
+  "purpose": "Request details about the syllabus and course schedule."
+}

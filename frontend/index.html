@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Email Agent | Premium Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">✨</div>
+                <h2>AI Agent</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-tab="compose" onclick="switchTab('compose')">
+                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
+                        stroke-linejoin="round" height="20" width="20" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                    Compose Email
+                </li>
+                <li data-tab="classify" onclick="switchTab('classify')">
+                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
+                        stroke-linejoin="round" height="20" width="20" xmlns="http://www.w3.org/2000/svg">
+                        <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+                        <path
+                            d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z">
+                        </path>
+                    </svg>
+                    Inbox Classify
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+
+            <!-- Compose Tab -->
+            <section id="compose" class="tab-content active">
+                <header>
+                    <h1>Compose with AI</h1>
+                    <p>Provide the context and let our LLM draft your perfect email.</p>
+                </header>
+
+                <div class="compose-grid">
+                    <!-- Left: Inputs -->
+                    <div class="glass-panel inputs-panel">
+                        <form id="compose-form">
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label>Sender Name <span class="optional">(Optional)</span></label>
+                                    <input type="text" id="senderName" placeholder="e.g. Lokesh SP">
+                                </div>
+                                <div class="input-group">
+                                    <label>Recipient Name <span class="optional">(Optional)</span></label>
+                                    <input type="text" id="recipientName" placeholder="e.g. Dr. Smith">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Target Email Address *</label>
+                                <input type="email" id="targetEmail" placeholder="recipient@example.com" required>
+                            </div>
+
+                            <hr style="border:0; border-top:1px solid var(--border-color); margin: 2rem 0;">
+                            <label
+                                style="color:var(--primary); font-size:0.95rem; margin-bottom:1rem; display:block;">Your
+                                Sending Credentials</label>
+
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label>Your Google Email *</label>
+                                    <input type="email" id="userEmail" placeholder="your_email@gmail.com" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Your App Password *</label>
+                                    <input type="password" id="userPassword" placeholder="16-character App Password"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label>Context <span class="optional">(Optional)</span></label>
+                                    <input type="text" id="context" placeholder="e.g. Q3 Marketing Report">
+                                </div>
+                                <div class="input-group">
+                                    <label>Tone *</label>
+                                    <select id="tone" required>
+                                        <option value="Professional">Professional</option>
+                                        <option value="Friendly">Friendly</option>
+                                        <option value="Formal">Formal</option>
+                                        <option value="Persuasive">Persuasive</option>
+                                        <option value="Apologetic">Apologetic</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label>Subject *</label>
+                                <input type="text" id="subject" placeholder="Email Subject Line" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Purpose *</label>
+                                <textarea id="purpose" rows="4"
+                                    placeholder="Explain what you want the AI to write about..." required></textarea>
+                            </div>
+
+                            <button type="button" class="btn btn-primary generate-btn" onclick="generateEmail()">
+                                <span class="btn-text">✨ Generate Draft</span>
+                                <div class="loader hidden"></div>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right: Preview & Send -->
+                    <div class="glass-panel preview-panel">
+                        <div class="preview-header">
+                            <h3>Generated Preview</h3>
+                            <button class="btn btn-icon" onclick="copyToClipboard()" title="Copy to clipboard">
+                                <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24"
+                                    stroke-linecap="round" stroke-linejoin="round" height="18" width="18"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="email-preview-container">
+                            <textarea id="aiGeneratedEmail" placeholder="Your AI-generated draft will appear here..."
+                                readonly></textarea>
+                        </div>
+                        <button type="button" class="btn btn-success send-btn" id="sendBtn" onclick="sendEmail()"
+                            disabled>
+                            <span class="btn-text">🚀 Send Email</span>
+                            <div class="loader hidden"></div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Classify Tab -->
+            <section id="classify" class="tab-content hidden">
+                <header>
+                    <h1>Inbox Classification</h1>
+                    <p>Read and auto-categorize your latest emails using Llama 3.</p>
+                    <button class="btn btn-primary mt-3" onclick="loadClassifications()">
+                        <span class="btn-text" id="classifyBtnText">Scan Inbox</span>
+                        <div class="loader hidden" id="classifyLoader"></div>
+                    </button>
+                </header>
+
+                <div class="glass-panel classify-panel mt-4">
+                    <div id="emailList" class="email-list">
+                        <div class="empty-state">
+                            <div class="empty-icon">📥</div>
+                            <p>Click "Scan Inbox" to categorize your unread emails.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
